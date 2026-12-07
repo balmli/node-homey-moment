@@ -5,5 +5,5 @@
 /lib
 /.editorconfig
 /.eslintrc.json
-/tsconfig.json
 /*.iml
+/.nvmrc
