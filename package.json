@@ -1,19 +1,18 @@
 {
   "name": "@balmli/homey-moment",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "MomentJS for Homey apps",
   "main": "dist/index.js",
   "types": "dist/moment.d.ts",
   "type": "commonjs",
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">=24"
   },
   "scripts": {
     "prebuild": "del dist/",
-    "build": "tsc",
-    "postbuild": "cpy 'lib/*.js' 'lib/*.d.ts'  dist",
-    "watch": "tsc -w",
-    "prepublishOnly": "npm run build"
+    "build": "cpy 'lib/*.js' 'lib/*.d.ts' dist --flat",
+    "test": "npm run build && node -e \"const m = require('./dist'); if (!m.isMoment(m())) process.exit(1); console.log('moment ' + m.version)\"",
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "node",
@@ -31,15 +30,11 @@
   "homepage": "https://github.com/balmli/node-homey-moment#readme",
   "license": "ISC",
   "devDependencies": {
-    "@types/chai": "^4.3.0",
-    "@types/mocha": "^9.1.1",
-    "@types/node": "^16.11.12",
-    "chai": "^4.3.6",
-    "cpy-cli": "^4.2.0",
-    "del-cli": "^3.0.0",
-    "mocha": "^10.0.0",
-    "ts-mocha": "^10.0.0",
-    "ts-node": "^10.9.2",
-    "typescript": "^4.9.5"
+    "cpy-cli": "^7.0.0",
+    "del-cli": "^8.0.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
